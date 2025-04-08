@@ -17,5 +17,7 @@ TEST(Hello, World) {
 }
 
 // ADD YOUR TESTS HERE
-
+TEST(StringStaticTest, StrlenCases){
+  EXPECT_EQ(String::str(""),0);
+}
 }
