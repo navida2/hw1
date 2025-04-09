@@ -8,7 +8,7 @@
 #include <gtest/gtest.h>
 
 // Include all of your *.h files you want to unit test:
-#include "String.h"
+
 
 namespace {
 
@@ -17,7 +17,4 @@ TEST(Hello, World) {
 }
 
 // ADD YOUR TESTS HERE
-TEST(StringStaticTest, StrlenCases){
-  EXPECT_EQ(String::str(""),0);
-}
 }

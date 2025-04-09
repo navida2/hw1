@@ -5,6 +5,7 @@
 // -------------------------------------------------------------------------- //
 
 #include <gtest/gtest.h>
+#include "../src/String.hpp" 
 
 int main(int argc, char **argv) {
   testing::InitGoogleTest(&argc, argv);
