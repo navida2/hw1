@@ -2,7 +2,7 @@
 #define STRING_H
 
 #include <iostream>
-
+using namespace std;
 class String
 {
     public:
@@ -31,7 +31,7 @@ class String
         bool operator <= ( const String s );
         bool operator >= ( const String s );
 
-        String operator +=( const String s );
+        String operator +( const String s );
 
         String & operator +=( const String s );
         

@@ -27,8 +27,8 @@ void Alloc::report_allocations(){
     cout<<"Total bytes: "<<total_bytes<<endl;
     if (net_allocations!=0){
         cout<<"ERROR: Mistmatching number of new/delete "<<net_allocations<<endl;
+    }
     else{
-        cout<<"Yay! All allocated memory has been freed! (probably)<<endl;" 
+        cout<<"Yay! All allocated memory has been freed! (probably)"<<endl; 
     }
     }
-}

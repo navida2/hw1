@@ -1,5 +1,7 @@
-#include "src/String.h"
+#include "String.h"
 #include "Alloc.h"
+#include <iostream>
+
 using namespace std;
 
 size_t String::strlen( const char * s){
@@ -14,7 +16,7 @@ char * String::strcpy(char * dest, const char * src ){
     for (size_t i=0; i<=length; ++i){
         dest[i] = src[i];
     }
-    dest[length] = '\0'
+    dest[length] = '\0';
     return dest;
 }
 char* String::strdup(const char * s){
@@ -25,8 +27,8 @@ char* String::strdup(const char * s){
 }
 
 char * String::strncpy( char * dest, const char * src, int n ){
-    size_t length = strlen(src);
-    for (size_t i =0; i<n; ++i){
+    int length = strlen(src);
+    for (int i =0; i<n; ++i){
         if (i >= length){
             dest[i] = '\0';
         }
@@ -45,19 +47,19 @@ char * String::strcat( char * dest, const char * src){
         dest[length_dest+i] = src[i];
         
     }
-    dest[length_dest+i] = '\0';
+    dest[length_dest+length_src] = '\0';
     return dest;
 
 }
 
 char * String::strncat( char * dest, const char * src, int n){
-    size_t length_src = strlen(src);
-    size_t length_dest = strlen(dest);
-    for (size_t i=0; src[i] != '\0' && i<n; ++i){ // need to check if we are at null terminator alr and check if n is greater than i
+    int length_src = strlen(src);
+    int length_dest = strlen(dest);
+    for (int i=0; src[i] != '\0' && i<n; ++i){ // need to check if we are at null terminator alr and check if n is greater than i
         dest[length_dest+i] = src[i];
         
     }
-    dest[length_dest+i] = '\0';
+    dest[length_dest+length_src] = '\0';
     return dest;
 }
 
@@ -84,9 +86,9 @@ int String::strcmp( const char * left, const char * right ){//compares strings
     //return difference
 }
 int String::strncmp( const char * left, const char * right, int n){//compare strings till N
-    size_t left_len = strlen(left);
-    size_t right_len = strlen(right);
-    size_t smaller;
+    int left_len = strlen(left);
+    int right_len = strlen(right);
+    int smaller;
     if (right_len > left_len){
         smaller = left_len;
     }
@@ -97,7 +99,7 @@ int String::strncmp( const char * left, const char * right, int n){//compare str
         smaller = n;
     }
     //compare
-    for (size_t i = 0; i < smaller; ++i){
+    for (int i = 0; i < smaller; ++i){
         if (left[i] != right[i]){
             return (left[i] - right[i]);
         }
@@ -107,13 +109,13 @@ int String::strncmp( const char * left, const char * right, int n){//compare str
     }
     return 0;
 }
-void String::reverse_cpy( char * dest, const char * src );
+void String::reverse_cpy( char * dest, const char * src ){
     size_t len = strlen(src);
     for (size_t i = len; i>0;--i){//size_t is not signed
         dest[len-i] = src[i-1]; // dest gets the last elemetn and wroks back and src does opposite
     }
     dest[len] = '\0';
-
+}
 char * String::strchr( char * str, char c){
     int i = 0;
     while(str[i] != '\0'){
@@ -181,22 +183,22 @@ const char * String::strstr( const char * haystack, const char * needle ){
     return nullptr;
 }
 bool String::in_bounds(int i){
-    return i<strlen(buf) && i>=0;
+    return static_cast<size_t>(i)<strlen(buf) && i>=0;
 }
 
 //Constructor
-String::String( const char * s = "" ){
+String::String( const char * s){
     buf = strdup(s);
 }
 
 String::String( const String & s ){
-    buf = strdup(s.buff);
+    buf = strdup(s.buf);
 }
 String::String( String && s ){
-    buf = s.buff;
-    s.buff = nullptr
+    buf = s.buf;
+    s.buf = nullptr;
 }
-String::String & operator = ( String && s ){
+String& String::operator = ( String && s ){
     if (this != &s){
         Alloc::delete_char_array(buf);
         buf = s.buf;
@@ -205,11 +207,10 @@ String::String & operator = ( String && s ){
     return *this;
 }
 
-String::String & operator = ( const String & s ){
+String& String::operator = ( const String & s ){
     if (this != &s){
         Alloc::delete_char_array(buf);
-        buf = strdup(s.buff);
-        s.buf = nullptr;
+        buf = strdup(s.buf);
     }
     return *this;
 }
@@ -218,6 +219,7 @@ char & String::operator [] ( int index ){
         return buf[index];
     }
     else{
+        cout<<"ERROR: Index Out Of Bounds"<<endl;
         return buf[0];
     }
 }
@@ -228,7 +230,7 @@ size_t String::size(){
 String String::reverse(){
     //make new mememory and reverse cpy
     size_t len = strlen(buf);
-    char *dup = Alloc::new_char_array(length+1); //1 for null terminator remeber
+    char *dup = Alloc::new_char_array(len+1); //1 for null terminator remeber
     reverse_cpy(dup, buf);
     Alloc::delete_char_array(buf);
     buf = dup;
@@ -236,7 +238,7 @@ String String::reverse(){
 }
 int String::indexOf( const char c ){
     char * chr_ptr = strchr(buf, c);
-    if (found != nullptr){
+    if (chr_ptr != nullptr){
         return (chr_ptr - buf);
     }
     else{
@@ -261,24 +263,24 @@ bool String::operator <= ( const String s ){
 bool String::operator >= ( const String s ){
     return strcmp(buf, s.buf)>=0;
 }
-String String::operator +=( const String s ){
+String String::operator+( const String s ){
     //make a new string using lengths of both
     size_t len1 = strlen(buf);
-    size_t len2 = strlen(s);
-    char* new_arr = Alloc::new_char_array[len1+len2+1];
+    size_t len2 = strlen(s.buf);
+    char* new_arr = Alloc::new_char_array(len1+len2+1);
     strcat(new_arr, buf);
     strcat(new_arr,s.buf);
 
     //Use strcat
-    Alloc::delete_char_array(buf);
-    buf = new_arr;
+    String concated;
+    concated.buf = new_arr;
     //delete old one
-    return *this;
+    return concated;
 }
 String & String::operator +=( const String s ){
     size_t len1 = strlen(buf);
-    size_t len2 = strlen(s);
-    char* new_arr = Alloc::new_char_array[len1+len2+1];
+    size_t len2 = strlen(s.buf);
+    char* new_arr = Alloc::new_char_array(len1+len2+1);
     strcat(new_arr, buf);
     strcat(new_arr,s.buf);
 
@@ -288,14 +290,17 @@ String & String::operator +=( const String s ){
     //delete old one
     return *this;
 }
-void print( ostream & out ){
+void String::print( ostream & out ){
     out<<buf;
 }
 
-void read ( istream & in){
-    getline(in,buf);
+void String::read ( istream & in){
+    char buffer[1024];
+    in.getline(buffer,1024);
+    Alloc::delete_char_array(buf);
+    buf=strdup(buffer);
 }
 //Destructor
-String::~string(){
+String::~String(){
     Alloc::delete_char_array(buf);
 }
