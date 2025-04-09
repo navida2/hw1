@@ -7,7 +7,7 @@ size_t String::strlen( const char * s){
     }
     return length;
 }
-char * strcpy(char * dest, const char * src ){
+char * String::strcpy(char * dest, const char * src ){
     size_t length = strlen(src);
     for (size_t i=0; i<=length; ++i){
         dest[i] = src[i];
@@ -15,14 +15,14 @@ char * strcpy(char * dest, const char * src ){
     dest[length] = '\0'
     return dest;
 }
-char* strdup(const char * s){
+char* String::strdup(const char * s){
     size_t length = strlen(s);
     char *dup = Alloc::new_char_array(length+1); //1 for null terminator remeber
     strcpy(dup, s);
     return dup;
 }
 
-char * strncpy( char * dest, const char * src, int n ){
+char * String::strncpy( char * dest, const char * src, int n ){
     size_t length = strlen(src);
     for (size_t i =0; i<n; ++i){
         if (i >= length){
@@ -36,7 +36,7 @@ char * strncpy( char * dest, const char * src, int n ){
     
 }
 
-char * strcat( char * dest, const char * src){
+char * String::strcat( char * dest, const char * src){
     size_t length_src = strlen(src);
     size_t length_dest = strlen(dest);
     for (size_t i=0; i < length_src; ++i){//check if length of src is greater than i
@@ -48,7 +48,7 @@ char * strcat( char * dest, const char * src){
 
 }
 
-char * strncat( char * dest, const char * src, int n){
+char * String::strncat( char * dest, const char * src, int n){
     size_t length_src = strlen(src);
     size_t length_dest = strlen(dest);
     for (size_t i=0; src[i] != '\0' && i<n; ++i){ // need to check if we are at null terminator alr and check if n is greater than i
@@ -59,7 +59,7 @@ char * strncat( char * dest, const char * src, int n){
     return dest;
 }
 
-int strcmp( const char * left, const char * right ){//compares strings
+int String::strcmp( const char * left, const char * right ){//compares strings
     //get lengths
     size_t left_len = strlen(left);
     size_t right_len = strlen(right);
@@ -81,7 +81,7 @@ int strcmp( const char * left, const char * right ){//compares strings
     // if not different until nullterminator
     //return difference
 }
-int strncmp( const char * left, const char * right, int n){//compare strings till N
+int String::strncmp( const char * left, const char * right, int n){//compare strings till N
     size_t left_len = strlen(left);
     size_t right_len = strlen(right);
     size_t smaller;
@@ -105,14 +105,14 @@ int strncmp( const char * left, const char * right, int n){//compare strings til
     }
     return 0;
 }
-void reverse_cpy( char * dest, const char * src );
+void String::reverse_cpy( char * dest, const char * src );
     size_t len = strlen(src);
     for (size_t i = len; i>0;--i){//size_t is not signed
         dest[len-i] = src[i-1]; // dest gets the last elemetn and wroks back and src does opposite
     }
     dest[len] = '\0';
 
-char * strchr( char * str, char c){
+char * String::strchr( char * str, char c){
     int i = 0;
     while(str[i] != '\0'){
         if(str[i] == c){
@@ -125,7 +125,7 @@ char * strchr( char * str, char c){
     }
     return nullptr;
 }
-char * strstr( char* haystack, const char * needle ){
+char * String::strstr( char* haystack, const char * needle ){
     //loop through list
     size_t char_list_len = str_len(needle);
     if(char_list_len==0){
@@ -152,7 +152,7 @@ char * strstr( char* haystack, const char * needle ){
     return nullptr;
     //continue checking until list is complete
 }
-const char * strstr( const char * haystack, const char * needle ){
+const char * String::strstr( const char * haystack, const char * needle ){
     //loop through list
     size_t char_list_len = str_len(needle);
     if(char_list_len==0){
@@ -177,4 +177,7 @@ const char * strstr( const char * haystack, const char * needle ){
         }
     }
     return nullptr;
+}
+bool String::in_bounds(int i){
+    return i<strlen(buf) && i>=0;
 }
