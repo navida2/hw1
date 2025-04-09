@@ -80,7 +80,7 @@ int String::strcmp( const char * left, const char * right ){//compares strings
             return (left[i] - right[i]);
         }
     }
-    return 0;
+    return left[smaller] - right[smaller];
     
     // if not different until nullterminator
     //return difference
