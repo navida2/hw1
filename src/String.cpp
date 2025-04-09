@@ -3,7 +3,7 @@
 
 size_t String::strlen( const char * s){
     size_t length=0;
-    while (s[len] != '\0'){
+    while (s[length] != '\0'){
         length += 1;
     }
     return length;
@@ -128,13 +128,13 @@ char * String::strchr( char * str, char c){
 }
 char * String::strstr( char* haystack, const char * needle ){
     //loop through list
-    size_t char_list_len = str_len(needle);
+    size_t char_list_len = strlen(needle);
     if(char_list_len==0){
         return haystack;
     }
     //find first char
-    size_t str_len = strlen(haystack);
-    for (size_t i=0; i<=str_len-char_list_len; ++i){
+    size_t str_length = strlen(haystack);
+    for (size_t i=0; i<=str_length-char_list_len; ++i){
         int j =0;
         if(haystack[i] == needle[j]){
             //loop j until \0
@@ -155,13 +155,13 @@ char * String::strstr( char* haystack, const char * needle ){
 }
 const char * String::strstr( const char * haystack, const char * needle ){
     //loop through list
-    size_t char_list_len = str_len(needle);
+    size_t char_list_len = strlen(needle);
     if(char_list_len==0){
         return haystack;
     }
     //find first char
-    size_t str_len = strlen(haystack);
-    for (size_t i=0; i<=str_len-char_list_len; ++i){
+    size_t str_length = strlen(haystack);
+    for (size_t i=0; i<=str_length-char_list_len; ++i){
         int j =0;
         if(haystack[i] == needle[j]){
             //loop j until \0
@@ -195,7 +195,7 @@ String::String( String && s ){
     buf = s.buff;
     s.buff = nullptr
 }
-String & operator = ( String && s ){
+String::String & operator = ( String && s ){
     if (this != &s){
         Alloc::delete_char_array(buf);
         buf = s.buf;
@@ -204,7 +204,7 @@ String & operator = ( String && s ){
     return *this;
 }
 
-String & operator = ( const String & s ){
+String::String & operator = ( const String & s ){
     if (this != &s){
         Alloc::delete_char_array(buf);
         buf = strdup(s.buff);
@@ -212,14 +212,18 @@ String & operator = ( const String & s ){
     }
     return *this;
 }
-char & operator [] ( int index ){
+char & String::operator [] ( int index ){
     if (in_bounds(index)){
         return buf[index];
     }
     else{
-        return buff[0];
+        return buf[0];
     }
 }
+
+size_t String::size(){
+    return strlen(buf);
+ }
 //Destructor
 String::~string(){
     Alloc::delete_char_array(buf);
