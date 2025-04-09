@@ -1,4 +1,5 @@
 #include "src/String.h"
+#include "Alloc.h"
 
 size_t String::strlen( const char * s){
     size_t length=0;
@@ -180,4 +181,22 @@ const char * String::strstr( const char * haystack, const char * needle ){
 }
 bool String::in_bounds(int i){
     return i<strlen(buf) && i>=0;
+}
+
+//Constructor
+String::String( const char * s = "" ){
+    buf = strdup(s);
+}
+
+String::String( const String & s ){
+    buf = strdup(s.buff);
+}
+String::String( String && s ){
+    buf = s.buff;
+    s.buff = nullptr
+}
+
+//Destructor
+String::~string(){
+    Alloc::delete_char_array(buf);
 }
