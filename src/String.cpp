@@ -225,9 +225,15 @@ size_t String::size(){
     return strlen(buf);
 }
 String String::reverse(){
-    
+    //make new mememory and reverse cpy
+    size_t len = strlen(buf);
+    char *dup = Alloc::new_char_array(length+1); //1 for null terminator remeber
+    reverse_cpy(dup, buf);
+    Alloc::delete_char_array(buf);
+    buf = dup;
+    return *this;
 }
-int indexOf( const char c ){
+int String::indexOf( const char c ){
     char * chr_ptr = strchr(buf, c);
     if (found != nullptr){
         return (chr_ptr - buf);
@@ -236,23 +242,37 @@ int indexOf( const char c ){
         return -1;
     }
 }
-bool operator == ( const String s ){
+bool String::operator == ( const String s ){
     return strcmp(buf, s.buf) == 0;
 }
-bool operator != ( const String s ){
+bool String::operator != ( const String s ){
     return strcmp(buf, s.buf) != 0;
 }
-bool operator > ( const String s ){
+bool String::operator > ( const String s ){
     return strcmp(buf, s.buf) > 0;
 }
-bool operator < ( const String s ){
+bool String::operator < ( const String s ){
     return strcmp(buf, s.buf)<0;
 }
-bool operator <= ( const String s ){
+bool String::operator <= ( const String s ){
     return strcmp(buf, s.buf)<=0;
 }
-bool operator >= ( const String s ){
+bool String::operator >= ( const String s ){
     return strcmp(buf, s.buf)>=0;
+}
+String String::operator +=( const String s ){
+    //make a new string using lengths of both
+    size_t len1 = strlen(buf);
+    size_t len2 = strlen(s);
+    char* new_arr = Alloc::new_char_array[len1+len2+1];
+    strcat(new_arr, buf);
+    strcat(new_arr,s.buf);
+
+    //Use strcat
+    Alloc::delete_char_array(buf);
+    buf = new_arr;
+    //delete old one
+    return *this;
 }
 
 //Destructor
