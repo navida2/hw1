@@ -108,9 +108,22 @@ int strncmp( const char * left, const char * right, int n){//compare strings til
 void reverse_cpy( char * dest, const char * src );
     size_t len = strlen(src);
     for (size_t i = len; i>0;--i){//size_t is not signed
-        dest[len-i] = src[i-1];
+        dest[len-i] = src[i-1]; // dest gets the last elemetn and wroks back and src does opposite
     }
-    dest[len] = '\0'
-char * strchr( char * str, char c);
+    dest[len] = '\0';
+
+char * strchr( char * str, char c){
+    int i = 0;
+    while(str[i] != '\0'){
+        if(str[i] == c){
+            return &str[i];
+        }
+        ++i;
+    }
+    if(c=='\0'){
+        return &str[i];
+    }
+    return nullptr;
+}
 char * strstr( char* haystack, const char * needle );
 const char * strstr( const char * haystack, const char * needle );
