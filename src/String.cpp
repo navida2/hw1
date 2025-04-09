@@ -22,3 +22,16 @@ char* strdup(const char * s){
     return dup;
 }
 
+char * strncpy( char * dest, const char * src, int n ){
+    size_t length = strlen(src);
+    for (int i =0; i<n; ++i){
+        if (i >= length){
+            dest[i] = '\0';
+        }
+        else{
+        dest[i] = src[i];
+        }
+    }
+    return dest;
+    
+}
