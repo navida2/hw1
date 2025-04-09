@@ -249,6 +249,19 @@ int String::indexOf( const String s ){
         return -1;
     }
 }
+int String::indexOf( const char c ){
+    //check if its found if not return-1
+    if (buf == nullptr){
+        return -1;
+    }
+    char * chr_ptr = strchr(buf, c);
+    if (chr_ptr != nullptr){
+        return static_cast<int>(chr_ptr - buf);
+    }
+    else{
+        return -1;
+    }
+}
 bool String::operator == ( const String s ){
     return strcmp(buf, s.buf) == 0;
 }
