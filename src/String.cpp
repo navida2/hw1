@@ -35,3 +35,15 @@ char * strncpy( char * dest, const char * src, int n ){
     return dest;
     
 }
+
+char * strcat( char * dest, const char * src){
+    size_t length_src = strlen(src);
+    size_t length_dest = strlen(dest);
+    for (int i=0; i < length_src; ++i){
+        dest[length_dest] = src[i];
+        ++length_dest;
+    }
+    dest[length_dest] = '\0'
+    return dest;
+
+}
