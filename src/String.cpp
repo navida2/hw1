@@ -281,23 +281,27 @@ bool String::operator >= ( const String s ){
     return strcmp(buf, s.buf)>=0;
 }
 String String::operator+( const String s ){
+    //this function has a memory leak 
     //make a new string using lengths of both
     size_t len1 = strlen(buf);
     size_t len2 = strlen(s.buf);
     char* new_arr = Alloc::new_char_array(len1+len2+1);
+    new_arr[0] = '\0';
     strcat(new_arr, buf);
     strcat(new_arr,s.buf);
 
     //Use strcat
-    String concated;
-    concated.buf = new_arr;
+    String concated(new_arr);
     //delete old one
+    Alloc::delete_char_array(new_arr);
     return concated;
 }
 String & String::operator +=( const String s ){
+    //this function has a memory leak 
     size_t len1 = strlen(buf);
     size_t len2 = strlen(s.buf);
     char* new_arr = Alloc::new_char_array(len1+len2+1);
+    new_arr[0] = '\0';
     strcat(new_arr, buf);
     strcat(new_arr,s.buf);
 
