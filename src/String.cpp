@@ -125,5 +125,56 @@ char * strchr( char * str, char c){
     }
     return nullptr;
 }
-char * strstr( char* haystack, const char * needle );
-const char * strstr( const char * haystack, const char * needle );
+char * strstr( char* haystack, const char * needle ){
+    //loop through list
+    size_t char_list_len = str_len(needle);
+    if(char_list_len==0){
+        return haystack;
+    }
+    //find first char
+    size_t str_len = strlen(haystack);
+    for (size_t i=0; i<=str_len-char_list_len; ++i){
+        int j =0;
+        if(haystack[i] == needle[j]){
+            //loop j until \0
+            while(needle[j] != '\0'){
+                if (haystack[i+j]!=needle[j]){
+                    break;
+                }
+                ++j;
+
+            }
+            if (needle[j]=='\0'){
+                return &haystack[i];
+            }
+        }
+    }
+    return nullptr;
+    //continue checking until list is complete
+}
+const char * strstr( const char * haystack, const char * needle ){
+    //loop through list
+    size_t char_list_len = str_len(needle);
+    if(char_list_len==0){
+        return haystack;
+    }
+    //find first char
+    size_t str_len = strlen(haystack);
+    for (size_t i=0; i<=str_len-char_list_len; ++i){
+        int j =0;
+        if(haystack[i] == needle[j]){
+            //loop j until \0
+            while(needle[j] != '\0'){
+                if (haystack[i+j]!=needle[j]){
+                    break;
+                }
+                ++j;
+
+            }
+            if (needle[j]=='\0'){
+                return &haystack[i];
+            }
+        }
+    }
+    return nullptr;
+}
