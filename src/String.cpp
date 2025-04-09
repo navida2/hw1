@@ -223,6 +223,18 @@ char & String::operator [] ( int index ){
 
 size_t String::size(){
     return strlen(buf);
+}
+String String::reverse(){
+    
+}
+int indexOf( const char c ){
+    char * chr_ptr = strchr(buf, c);
+    if (found != nullptr){
+        return (chr_ptr - buf);
+    }
+    else{
+        return -1;
+    }
  }
 //Destructor
 String::~string(){
