@@ -72,7 +72,7 @@ int String::strcmp( const char * left, const char * right ){//compares strings
         smaller = right_len;
     }
     //compare
-    for (size_t i = 0; i <= smaller; ++i){
+    for (size_t i = 0; i < smaller; ++i){
         if (left[i] != right[i]){
             return (left[i] - right[i]);
         }
@@ -235,7 +235,26 @@ int indexOf( const char c ){
     else{
         return -1;
     }
- }
+}
+bool operator == ( const String s ){
+    return strcmp(buf, s.buf) == 0;
+}
+bool operator != ( const String s ){
+    return strcmp(buf, s.buf) != 0;
+}
+bool operator > ( const String s ){
+    return strcmp(buf, s.buf) > 0;
+}
+bool operator < ( const String s ){
+    return strcmp(buf, s.buf)<0;
+}
+bool operator <= ( const String s ){
+    return strcmp(buf, s.buf)<=0;
+}
+bool operator >= ( const String s ){
+    return strcmp(buf, s.buf)>=0;
+}
+
 //Destructor
 String::~string(){
     Alloc::delete_char_array(buf);
