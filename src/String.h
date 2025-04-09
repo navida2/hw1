@@ -22,7 +22,7 @@ class String
 
         String reverse();
 
-        int indexOf( const char c );
+        int indexOf( const String s );
 
         bool operator == ( const String s );
         bool operator != ( const String s );

@@ -236,11 +236,14 @@ String String::reverse(){
     buf = dup;
     return *this;
 }
-int String::indexOf( const char c ){
+int String::indexOf( const String s ){
     //check if its found if not return-1
-    char * chr_ptr = strchr(buf, c);
-    if (chr_ptr != nullptr){
-        return (chr_ptr - buf);
+    if (s.buf == nullptr || buf ==nullptr){
+        return -1;
+    }
+    char * str_ptr = strstr(buf, s.buf);
+    if (str_ptr != nullptr){
+        return static_cast<int>(str_ptr - buf);
     }
     else{
         return -1;
