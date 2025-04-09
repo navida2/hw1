@@ -24,7 +24,7 @@ char* strdup(const char * s){
 
 char * strncpy( char * dest, const char * src, int n ){
     size_t length = strlen(src);
-    for (int i =0; i<n; ++i){
+    for (size_t i =0; i<n; ++i){
         if (i >= length){
             dest[i] = '\0';
         }
@@ -39,7 +39,7 @@ char * strncpy( char * dest, const char * src, int n ){
 char * strcat( char * dest, const char * src){
     size_t length_src = strlen(src);
     size_t length_dest = strlen(dest);
-    for (int i=0; i < length_src; ++i){//check if length of src is greater than i
+    for (size_t i=0; i < length_src; ++i){//check if length of src is greater than i
         dest[length_dest+i] = src[i];
         
     }
@@ -51,10 +51,61 @@ char * strcat( char * dest, const char * src){
 char * strncat( char * dest, const char * src, int n){
     size_t length_src = strlen(src);
     size_t length_dest = strlen(dest);
-    for (int i=0; src[i] != '\0' && i<n; ++i){ // need to check if we are at null terminator alr and check if n is greater than i
+    for (size_t i=0; src[i] != '\0' && i<n; ++i){ // need to check if we are at null terminator alr and check if n is greater than i
         dest[length_dest+i] = src[i];
         
     }
     dest[length_dest+i] = '\0';
     return dest;
 }
+
+int strcmp( const char * left, const char * right ){//compares strings
+    //get lengths
+    size_t left_len = strlen(left);
+    size_t right_len = strlen(right);
+    size_t smaller;
+    if (right_len > left_len){
+        smaller = left_len;
+    }
+    else{
+        smaller = right_len;
+    }
+    //compare
+    for (size_t i = 0; i <= smaller; ++i){
+        if (left[i] != right[i]){
+            return (left[i] - right[i]);
+        }
+    }
+    return 0;
+    
+    // if not different until nullterminator
+    //return difference
+}
+int strncmp( const char * left, const char * right, int n){//compare strings till N
+    size_t left_len = strlen(left);
+    size_t right_len = strlen(right);
+    size_t smaller;
+    if (right_len > left_len){
+        smaller = left_len;
+    }
+    else{
+        smaller = right_len;
+    }
+    if (smaller > n){
+        smaller = n;
+    }
+    //compare
+    for (size_t i = 0; i < smaller; ++i){
+        if (left[i] != right[i]){
+            return (left[i] - right[i]);
+        }
+    }
+    if (n>smaller){
+        return left[smaller] - right[smaller];
+    }
+    return 0;
+}
+void reverse_cpy( char * dest, const char * src );
+char * strchr( char * str, char c);
+char * strstr( char* haystack, const char * needle );
+const char * strstr( const char * haystack, const char * needle );
