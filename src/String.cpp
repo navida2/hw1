@@ -195,7 +195,31 @@ String::String( String && s ){
     buf = s.buff;
     s.buff = nullptr
 }
+String & operator = ( String && s ){
+    if (this != &s){
+        Alloc::delete_char_array(buf);
+        buf = s.buf;
+        s.buf = nullptr;
+    }
+    return *this;
+}
 
+String & operator = ( const String & s ){
+    if (this != &s){
+        Alloc::delete_char_array(buf);
+        buf = strdup(s.buff);
+        s.buf = nullptr;
+    }
+    return *this;
+}
+char & operator [] ( int index ){
+    if (in_bounds(index)){
+        return buf[index];
+    }
+    else{
+        return buff[0];
+    }
+}
 //Destructor
 String::~string(){
     Alloc::delete_char_array(buf);
