@@ -237,6 +237,7 @@ String String::reverse(){
     return *this;
 }
 int String::indexOf( const char c ){
+    //check if its found if not return-1
     char * chr_ptr = strchr(buf, c);
     if (chr_ptr != nullptr){
         return (chr_ptr - buf);
@@ -303,4 +304,12 @@ void String::read ( istream & in){
 //Destructor
 String::~String(){
     Alloc::delete_char_array(buf);
+}
+ostream & operator <<( ostream & out, String s ){
+    s.print(out);
+    return out;
+}
+istream & operator >> ( istream & in, String & s){
+    s.read(in);
+    return in;
 }

@@ -8,35 +8,35 @@ void test_constructors_and_print(){
     cout<<"\""<<s<<"\""<<endl;
 }
 
-void test_assignment(){
-    cout<<"Assignment TESTS"<<endl;
-}
+// void test_assignment(){
+//     cout<<"Assignment TESTS"<<endl;
+// }
 
-void test_relationals(){
-    cout<<"Relaional TESTS"<<endl;
+// void test_relationals(){
+//     cout<<"Relaional TESTS"<<endl;
 
-}
+// }
 
-void test_reverse(){
-    cout<<"Reverse Tests"<<endl;
+// void test_reverse(){
+//     cout<<"Reverse Tests"<<endl;
 
-}
+// }
 
-void test_concatenate(){
-    cout<<"Concatenate TESTS"<<endl;
+// void test_concatenate(){
+//     cout<<"Concatenate TESTS"<<endl;
 
-}
+// }
 
-void test_indexOf(){
-    cout<<"indexOf TESTS"<<endl;
-}
+// void test_indexOf(){
+//     cout<<"indexOf TESTS"<<endl;
+// }
 
 int main(){
     test_constructors_and_print();
-    test_assignment();
-    test_relationals();
-    test_reverse();
-    test_concatenate();
-    test_indexOf();
+    // test_assignment();
+    // test_relationals();
+    // test_reverse();
+    // test_concatenate();
+    // test_indexOf();
     return 0;
 }
