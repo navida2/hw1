@@ -33,7 +33,7 @@ class String
 
         String operator +=( const String s );
 
-        string & operator +=( const String s );
+        String & operator +=( const String s );
         
         void print( ostream & out );
 

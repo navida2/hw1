@@ -1,5 +1,6 @@
 #include "src/String.h"
 #include "Alloc.h"
+using namespace std;
 
 size_t String::strlen( const char * s){
     size_t length=0;
@@ -274,7 +275,26 @@ String String::operator +=( const String s ){
     //delete old one
     return *this;
 }
+String & String::operator +=( const String s ){
+    size_t len1 = strlen(buf);
+    size_t len2 = strlen(s);
+    char* new_arr = Alloc::new_char_array[len1+len2+1];
+    strcat(new_arr, buf);
+    strcat(new_arr,s.buf);
 
+    //Use strcat
+    Alloc::delete_char_array(buf);
+    buf = new_arr;
+    //delete old one
+    return *this;
+}
+void print( ostream & out ){
+    out<<buf;
+}
+
+void read ( istream & in){
+    getline(in,buf);
+}
 //Destructor
 String::~string(){
     Alloc::delete_char_array(buf);
