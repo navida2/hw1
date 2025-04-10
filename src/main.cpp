@@ -8,7 +8,7 @@ void test_constructors_and_print(){
     cout<<"\""<<s<<"\""<<endl;
 }
 
-// void test_assignment(){
+// void test_assignment(){6
 //     cout<<"Assignment TESTS"<<endl;
 // }
 
@@ -17,10 +17,16 @@ void test_constructors_and_print(){
 
 // }
 
-// void test_reverse(){
-//     cout<<"Reverse Tests"<<endl;
+void test_reverse(){
+    cout<<"Reverse Tests"<<endl;
+    String first("Hello");
+    first.reverse();
+    cout<<"Answer is olleH the recieved answer is "<<first<<endl;
 
-// }
+    String second("");
+    second.reverse();
+    cout<<"Answer is recieved answer is "<<second<<endl;
+}
 
 // void test_concatenate(){
 //     cout<<"Concatenate TESTS"<<endl;
@@ -35,7 +41,7 @@ int main(){
     test_constructors_and_print();
     // test_assignment();
     // test_relationals();
-    // test_reverse();
+    test_reverse();
     // test_concatenate();
     // test_indexOf();
     return 0;
