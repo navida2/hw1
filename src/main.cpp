@@ -55,9 +55,14 @@ void test_concatenate(){
 }
 
 
-// void test_indexOf(){
-//     cout<<"indexOf TESTS"<<endl;
-// }
+void test_indexOf(){
+    cout<<"indexOf TESTS"<<endl;
+    String indx1("Boom");
+    String indx2("Boo");
+    String indx3("om");
+    cout<<"Answer is 0, we recieved "<<indx1.indexOf(indx2)<<endl;
+    cout<<"Answer is 2, we recieved "<<indx1.indexOf(indx3)<<endl;
+}
 
 int main(){
     test_constructors_and_print();
@@ -65,6 +70,6 @@ int main(){
     test_relationals();
     test_reverse();
     test_concatenate();
-    // test_indexOf();
+    test_indexOf();
     return 0;
 }
