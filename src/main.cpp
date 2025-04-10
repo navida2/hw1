@@ -16,10 +16,21 @@ void test_assignment(){
     cout<<"Answer should be 'foo' we recieved "<<assign2<<endl;
 }
 
-// void test_relationals(){
-//     cout<<"Relaional TESTS"<<endl;
-
-// }
+void test_relationals(){
+    cout<<"Relaional TESTS"<<endl;
+    String relat1("Drake");
+    String relat2("Drake");
+    String relat3("Drakes");
+    String relat4("Owl");
+    cout<<"Testing ==, We should get 1(True), we recieved "<<(relat1==relat2)<<endl;
+    cout<<"Testing ==, We should get 0(False), We recieved "<<(relat1==relat3)<<endl;
+    cout<<"Testing !=, We Should get 1(True), we got "<<(relat1!=relat4)<<endl;
+    cout<<"Testing !=, we should get 0(False), we got "<<(relat1!=relat2)<<endl;
+    cout<<"Testing <, we should get 1(True), we got "<<(relat1<relat3)<<endl;
+    cout<<"Testing >, we should get 0(False), we got "<<(relat2>relat4)<<endl;
+    cout<<"Testing <=, we should get 0(False), we got "<<(relat4<relat3)<<endl;
+    cout<<"Testing >=, we should get 1(True), we got "<<(relat4>relat2)<<endl;
+}
 
 void test_reverse(){
     cout<<"Reverse Tests"<<endl;
@@ -51,7 +62,7 @@ void test_concatenate(){
 int main(){
     test_constructors_and_print();
     test_assignment();
-    // test_relationals();
+    test_relationals();
     test_reverse();
     test_concatenate();
     // test_indexOf();
